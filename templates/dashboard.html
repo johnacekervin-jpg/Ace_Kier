@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+{% if is_admin %}
+    <h3>All Salaries</h3>
+    <a href="{{ url_for('add_salary') }}" class="btn btn-success mb-3">Add Salary Entry</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Rate</th>
+                <th>Hours</th>
+                <th>Overtime Pay</th>
+                <th>Total Salary</th>
+                <th>Date</th>
+                <th>User</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for salary in salaries %}
+            <tr>
+                <td>{{ salary.name }}</td>
+                <td>P {{ "%.2f"|format(salary.rate) }}</td>
+                <td>{{ salary.hours }}</td>
+                <td>P {{ "%.2f"|format(salary.overtime_pay) }}</td>
+                <td>P {{ "%.2f"|format(salary.total_salary) }}</td>
+                <td>{{ salary.date }}</td>
+                <td>{{ salary.user.username }}</td>
+                <td>
+                    <a href="{{ url_for('edit_salary', salary_id=salary.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{{ url_for('delete_salary', salary_id=salary.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <h3>Your Salaries</h3>
+    <a href="{{ url_for('add_salary') }}" class="btn btn-success mb-3">Add Salary Entry</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Rate</th>
+                <th>Hours</th>
+                <th>Overtime Pay</th>
+                <th>Total Salary</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for salary in salaries %}
+            <tr>
+                <td>{{ salary.name }}</td>
+                <td>P {{ "%.2f"|format(salary.rate) }}</td>
+                <td>{{ salary.hours }}</td>
+                <td>P {{ "%.2f"|format(salary.overtime_pay) }}</td>
+                <td>P {{ "%.2f"|format(salary.total_salary) }}</td>
+                <td>{{ salary.date }}</td>
+                <td>
+                    
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

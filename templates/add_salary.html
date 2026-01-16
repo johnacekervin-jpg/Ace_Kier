@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Salary Entry</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.name.label }} {{ form.name(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.rate.label }} {{ form.rate(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.hours.label }} {{ form.hours(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.overtime_pay.label }} {{ form.overtime_pay(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.date.label }} {{ form.date(class="form-control") }}
+    </div>
+    {% if is_admin %}
+    <div class="mb-3">
+        {{ form.user_id.label }} {{ form.user_id(class="form-control") }}
+    </div>
+    {% endif %}
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}
